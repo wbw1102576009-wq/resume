@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="文博文 · AI 产品体验设计师｜6 年以上复杂 B 端与多角色系统设计经验，主导企业级 AI-Native 设计工作流与工程化交付。">
+<meta property="og:title" content="文博文｜AI 产品体验设计师 · 简历">
+<meta property="og:description" content="6 年以上复杂 B 端与企业 AI-Native 设计交付经验｜OPPO 高级交互设计师">
+<meta property="og:type" content="website">
+<title>文博文｜AI 产品体验设计师 · 简历</title>
+<style>
+  :root {
+    --canvas: #E9ECF1;
+    --paper: #FFFFFF;
+    --stone: #F6F7FA;
+    --stone-2: #F0F2F6;
+    --hairline: #E3E7EF;
+    --rule: #CBD3E1;
+    --ink: #0B1020;
+    --ink-2: #364154;
+    --ink-3: #6C778C;
+    --cobalt: #1B4DFF;
+    --cobalt-deep: #153CC9;
+    --cobalt-wash: #F2F6FF;
+    --vermilion: #E5483B;
+    --teal: #0D7A6F;
+    --teal-wash: #F2FAF8;
+    --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Screen Control Bar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(11, 16, 32, 0.08);
+    padding: 10px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tb-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tb-note { font-size: 12px; color: var(--ink-3); }
+  .btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .btn.primary:hover { background: var(--cobalt-deep); color: #fff; }
+
+  /* A4 Sheet Stack (Exact 210mm x 297mm = 794px x 1123px at 96dpi) */
+  .sheets {
+    width: 794px;
+    margin: 24px auto 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .sheet {
+    position: relative;
+    width: 794px;
+    height: 1123px;
+    background: var(--paper);
+    padding: 30px 42px 24px;
+    box-shadow: 0 2px 6px rgba(11, 16, 32, 0.05), 0 20px 54px rgba(11, 16, 32, 0.10);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sheet-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Subtle Architectural Watermark (Designer Signature) */
+  .ghost-mark {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-family: var(--sans);
+    font-size: 84px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: rgba(27, 77, 255, 0.048);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Top Running Header */
+  .running-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 16px;
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--ink-3);
+  }
+  .running-head .accent-label { color: var(--cobalt); }
+
+  /* Page 1 Identity Header */
+  .id-block {
+    position: relative;
+    margin-bottom: 13px;
+  }
+  .id-name-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .id-name-line h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .id-slash {
+    color: var(--cobalt);
+    font-weight: 300;
+    font-size: 24px;
+  }
+  .id-role {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cobalt);
+    letter-spacing: -0.01em;
+  }
+  .id-sub {
+    margin: 4px 0 8px;
+    font-size: 12px;
+    color: var(--ink-2);
+    letter-spacing: 0.01em;
+  }
+  .contact-strip {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v-tick {
+    width: 2.5px;
+    height: 10px;
+    border-radius: 1px;
+    background: var(--vermilion);
+    display: inline-block;
+  }
+
+  /* Editorial Thesis Band */
+  .thesis-band {
+    display: grid;
+    grid-template-columns: 1.48fr 1fr;
+    gap: 20px;
+    padding: 10px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .thesis-quote {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .thesis-bio {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    padding-left: 16px;
+    border-left: 1px solid var(--hairline);
+  }
+
+  /* Architectural KPI Rail (No Boxitis!) */
+  .kpi-rail {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr 1.05fr;
+    border: 1px solid var(--hairline);
+    background: var(--stone);
+    margin-bottom: 16px;
+  }
+  .kpi-cell {
+    padding: 10px 14px 9px;
+    border-right: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi-cell:last-child { border-right: 0; }
+  .kpi-cell.hero {
+    background: var(--cobalt);
+    color: #fff;
+  }
+  .kpi-num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--cobalt);
+  }
+  .kpi-cell.hero .kpi-num { color: #fff; }
+  .kpi-lbl {
+    font-size: 11.2px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .kpi-cell.hero .kpi-lbl { color: #fff; }
+  .kpi-sub {
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-top: 1px;
+  }
+  .kpi-cell.hero .kpi-sub { color: rgba(255, 255, 255, 0.80); }
+
+  /* Page 1 Two-Column Swiss Grid */
+  .p1-grid {
+    display: grid;
+    grid-template-columns: 1.94fr 1fr;
+    gap: 26px;
+    flex: 1;
+  }
+
+  .sec-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--ink);
+    margin: 0 0 10px;
+  }
+  .sec-heading span {
+    font-size: 12.8px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .sec-heading small {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--cobalt);
+  }
+
+  /* Jobs */
+  .job { margin-bottom: 12px; }
+  .job:last-child { margin-bottom: 0; }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1px;
+  }
+  .job-top h3 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .job-top time {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .job-role {
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--cobalt);
+    margin-bottom: 5px;
+  }
+
+  /* Custom Editorial Bullet List */
+  .ed-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ed-list li {
+    position: relative;
+    padding-left: 11px;
+    margin-bottom: 4.5px;
+    font-size: 11.2px;
+    line-height: 1.54;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .ed-list li:last-child { margin-bottom: 0; }
+  .ed-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6.5px;
+    width: 4px;
+    height: 4px;
+    background: var(--cobalt);
+  }
+  .ed-list strong { color: var(--ink); font-weight: 700; }
+
+  /* Right Sidebar */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cap-item {
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .cap-item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .cap-num {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    color: var(--cobalt);
+    letter-spacing: 0.04em;
+  }
+  .cap-item h4 {
+    margin: 1px 0 2px;
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cap-item p {
+    margin: 0;
+    font-size: 10.8px;
+    line-height: 1.48;
+    color: var(--ink-2);
+  }
+
+  .side-subhead {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .side-subhead small {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    color: var(--ink-3);
+    letter-spacing: 0.12em;
+  }
+
+  .tag-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tag-grid span {
+    font-family: var(--mono);
+    font-size: 10.2px;
+    color: var(--ink-2);
+    padding: 2px 6.5px;
+    background: var(--stone);
+    border: 1px solid var(--hairline);
+  }
+
+  .edu-text {
+    font-size: 11.2px;
+    color: var(--ink-2);
+    line-height: 1.52;
+  }
+  .edu-text strong { color: var(--ink); font-size: 11.8px; }
+
+  .honor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .honor-hero {
+    padding: 6px 9px;
+    background: var(--cobalt-wash);
+    border-left: 2.5px solid var(--cobalt);
+    margin-bottom: 2px;
+  }
+  .honor-hero strong { display: block; color: var(--cobalt); font-size: 11.5px; line-height: 1.35; }
+  .honor-hero span { font-size: 10.2px; color: var(--ink-2); }
+  .honor-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.8px;
+    padding: 1.5px 0;
+    border-bottom: 1px dashed var(--hairline);
+  }
+  .honor-row:last-child { border-bottom: 0; }
+  .honor-row b { font-family: var(--mono); color: var(--ink); }
+
+  /* ==================== PAGE 2 DESIGN ==================== */
+  .p2-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .p2-title-row h2 {
+    margin: 0;
+    font-size: 22.5px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .p2-title-sub {
+    margin: 4px 0 0;
+    font-size: 12.2px;
+    font-weight: 600;
+    color: var(--cobalt);
+  }
+  .p2-meta-tag {
+    flex-shrink: 0;
+    border-left: 2.5px solid var(--vermilion);
+    padding-left: 10px;
+    font-size: 10.8px;
+    line-height: 1.48;
+    color: var(--ink-2);
+  }
+  .p2-meta-tag strong { display: block; color: var(--ink); font-size: 11.4px; }
+
+  /* Editorial Agent Workflow Rail */
+  .wf-panel {
+    background: var(--stone);
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--hairline);
+    padding: 12px 15px 13px;
+    margin-bottom: 15px;
+  }
+  .wf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .wf-head strong { font-size: 12.2px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .wf-head span { font-size: 10.6px; color: var(--ink-3); white-space: nowrap; }
+
+  .wf-rail {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 11px;
+    position: relative;
+  }
+  .wf-step {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-top: 2px solid var(--ink);
+    padding: 8px 9px 9px;
+  }
+  .wf-step.active-node {
+    border-top-color: var(--cobalt);
+    background: var(--cobalt-wash);
+    border-color: rgba(27, 77, 255, 0.22);
+  }
+  .wf-step:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    right: -9px;
+    top: 50%;
+    transform: translateY(-54%);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cobalt);
+    line-height: 1;
+  }
+  .wf-code {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--cobalt);
+    margin-bottom: 3px;
+    display: block;
+    white-space: nowrap;
+  }
+  .wf-step h4 {
+    margin: 0 0 3px;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .wf-step p {
+    margin: 0;
+    font-size: 10.4px;
+    line-height: 1.44;
+    color: var(--ink-2);
+  }
+
+  /* Twin Engine Columns */
+  .twin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 15px;
+  }
+  .engine-col h3 {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 13.8px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .engine-col h3 span {
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--cobalt);
+  }
+  .engine-lead {
+    margin: 5px 0 8px;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .engine-dl {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 4.5px 9px;
+    margin: 0;
+    font-size: 11.2px;
+    line-height: 1.5;
+  }
+  .engine-dl dt {
+    font-weight: 700;
+    color: var(--ink-3);
+    font-size: 10.8px;
+  }
+  .engine-dl dd {
+    margin: 0;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .engine-dl dd strong { color: var(--ink); }
+
+  /* Section Divider */
+  .p2-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 2px;
+  }
+  .p2-bar span { font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: 0.02em; }
+  .p2-bar small { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; color: var(--cobalt); }
+
+  /* 3 Landed Editorial Rows */
+  .landed-rows { margin-bottom: 13px; }
+  .landed-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 8.5px 0;
+    border-bottom: 1px solid var(--hairline);
+    align-items: start;
+  }
+  .landed-left .num {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cobalt);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .landed-left strong {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .landed-right h4 {
+    margin: 0 0 2.5px;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .landed-right p {
+    margin: 0;
+    font-size: 11.2px;
+    line-height: 1.52;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .landed-right strong { color: var(--ink); }
+
+  /* Pilot & Scaling 2-Column Editorial Callouts */
+  .pilot-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .pilot-item {
+    padding: 9px 12px 10px;
+    background: var(--stone);
+    border-top: 2px solid var(--cobalt);
+    border-right: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    border-left: 1px solid var(--hairline);
+  }
+  .pilot-item.cca {
+    border-top-color: var(--teal);
+  }
+  .pilot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .pilot-top h4 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .pilot-pill {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    background: var(--paper);
+    border: 1px solid rgba(27, 77, 255, 0.28);
+    color: var(--cobalt);
+    white-space: nowrap;
+  }
+  .pilot-item.cca .pilot-pill {
+    border-color: rgba(13, 122, 111, 0.3);
+    color: var(--teal);
+  }
+  .pilot-item p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .pilot-item strong { color: var(--ink); }
+
+  /* Portfolio Pointer Strip */
+  .pointer-strip {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.8px;
+    color: var(--ink-2);
+  }
+  .pointer-strip b {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: var(--cobalt);
+  }
+
+  /* Pinned Running Footer */
+  .running-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+  }
+
+  /* Responsive fallback only for narrow mobile screens (preserves A4 2-col inside ~796px side pane!) */
+  @media (max-width: 640px) {
+    .sheets { width: auto; margin: 12px; }
+    .sheet { width: auto; height: auto; padding: 24px 18px; overflow: visible; }
+    .thesis-band, .p1-grid, .twin-grid, .pilot-row, .wf-rail, .kpi-rail, .landed-row { grid-template-columns: 1fr; }
+    .thesis-bio { border-left: 0; padding-left: 0; }
+    .wf-step:not(:last-child)::after { display: none; }
+    .ghost-mark { display: none; }
+  }
+
+  /* Exact Zero-Margin A4 Print Export */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheets { width: 210mm; margin: 0; gap: 0; }
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tb-group">
+    <span style="font-weight:700;font-size:13px;color:var(--ink);">文博文 · 个人简历</span>
+    <span class="tb-note">AI 产品体验设计师（A4 双页版）</span>
+  </div>
+  <div class="tb-group">
+    <button class="btn primary" onclick="window.print()">下载 / 打印 2 页 PDF</button>
+  </div>
+</div>
+
+<div class="sheets">
+
+  <!-- ==================== A4 PAGE 1 ==================== -->
+  <article class="sheet" id="page1">
+    <div class="ghost-mark" aria-hidden="true">AI</div>
+
+    <div class="running-head">
+      <span class="accent-label">AI NATIVE / EXPERIENCE DESIGN / 2026</span>
+      <span>RESUME · 01 / 02</span>
+    </div>
+
+    <div class="sheet-body">
+      <header class="id-block">
+        <div class="id-name-line">
+          <h1>文博文</h1>
+          <span class="id-slash">/</span>
+          <span class="id-role" id="roleTitle">AI 产品体验设计师</span>
+        </div>
+        <p class="id-sub" id="roleSub">AI 产品体验 · 企业级 UX/UI Skill · 设计系统与工程化交付</p>
+        <div class="contact-strip">
+          <span class="contact-item"><i class="v-tick"></i>北上广深 / 杭州</span>
+          <span class="contact-item"><i class="v-tick"></i>152 4388 5800</span>
+          <span class="contact-item"><i class="v-tick"></i>1102576009@qq.com</span>
+        </div>
+      </header>
+
+      <section class="thesis-band">
+        <p class="thesis-quote" id="statement">不只让 AI 把界面画出来，而是把体验判断与工程交付嵌进企业工作流。<br>贯通复杂业务理解、设计体系与工程实现，推动跨团队规模落地。</p>
+        <p class="thesis-bio" id="bio">6 年以上复杂 B 端与多角色系统设计经验。现于 OPPO 负责全球零售一线协同体验，同时深度主导企业级 AI 设计能力建设（UI/UX Skill、工程化交接与跨部门推广）。</p>
+      </section>
+
+      <section class="kpi-rail" aria-label="核心成果指标">
+        <div class="kpi-cell">
+          <div class="kpi-num">8</div>
+          <div class="kpi-lbl">个部门试点</div>
+          <div class="kpi-sub">企业级跨部门推广</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">30+</div>
+          <div class="kpi-lbl">战队支持</div>
+          <div class="kpi-sub">AI-Native 研发协同</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">3,000+</div>
+          <div class="kpi-lbl">AI 执行任务</div>
+          <div class="kpi-sub">由 200+ 完整需求拆解</div>
+        </div>
+        <div class="kpi-cell hero">
+          <div class="kpi-num">72%</div>
+          <div class="kpi-lbl">平均提效</div>
+          <div class="kpi-sub">首月试点后台统计</div>
+        </div>
+      </section>
+
+      <div class="p1-grid">
+        <div>
+          <div class="sec-heading"><span>工作经历</span><small>EXPERIENCE</small></div>
+
+          <div class="job">
+            <div class="job-top"><h3>OPPO</h3><time>2025.08 – 至今</time></div>
+            <div class="job-role">高级交互设计师 · AI-Native 设计工作流 &amp; 全球零售协同平台</div>
+            <ul class="ed-list">
+              <li><strong>AI 设计能力 0→1 主导：</strong>独立搭建首版 UI Skill，并主导升级 UX 体验决策与 AI 专家追问能力；在 3 战队 10+ 真实需求中将方案讨论由<strong> ~2h 缩至 30min 内</strong>、沟通由<strong> ~40 轮降至 ~5 轮</strong>，生成代码经研发审核合入。</li>
+              <li><strong>设计到代码工程交付：</strong>负责设计能力接入研发单仓工作流，建立页面源码、交接清单与自动化布局验收门禁，补齐常规工程测试无法拦截样式偏差的盲区。</li>
+              <li><strong>知识治理与规模推广：</strong>建立“项目仓优先、按需读取”机制，使平均任务周期由<strong> ~20min 降至 10min</strong>；带 3 位同事维护知识库，负责内部培训（带动同事衍生用户调研 Skill）；协同推进体系首月覆盖 <strong>8 部门、30+ 战队、平均提效 72%</strong>。</li>
+              <li><strong>全球零售核心业务：</strong>负责欧叶云等全球零售多角色协同平台（出单、库存、权限与审批）；深入一线跟岗访谈，团队累计走访<strong> 20+ 家门店、覆盖 30+ 位一线用户</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-top"><h3>上海亿阁科技有限公司</h3><time>2022.04 – 2025.07</time></div>
+            <div class="job-role">用户体验设计师</div>
+            <ul class="ed-list">
+              <li><strong>ChatU 高校招生智能体平台（2024 · 0→1）：</strong>负责核心交互与界面，面向高校老师打造轻量工作流与招生知识库搭建平台，支持自助配置 AI 机器人并接入官网、App 与小程序；进入院校试用并获<strong>公司年度创新项目奖</strong>。</li>
+              <li><strong>优代理 2.0 多角色重构：</strong>重构代理商、顾问与管理员业务关系与核心交互，高频核心任务路径从<strong> 6 步压缩至 2 步</strong>。</li>
+              <li><strong>高考服务 SaaS（0→1）：</strong>独立承担需求分析至研发验收，构建志愿填报模块化流程，支撑全国<strong> 30+ 省份</strong>院校数据接入。</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-top"><h3>上海擎创信息技术有限公司</h3><time>2020.01 – 2022.04</time></div>
+            <div class="job-role">交互设计师</div>
+            <ul class="ed-list">
+              <li><strong>金融级智能运维与监控（AIOps）：</strong>服务银行等企业客户，参与全局状态面板、告警分级、状态追踪与异常诊断信息架构设计及多轮可用性测试。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="side-col">
+          <div>
+            <div class="sec-heading"><span>核心能力</span><small>CORE</small></div>
+            <div class="cap-item">
+              <div class="cap-num">01 / WORKFLOW &amp; AGENT</div>
+              <h4>AI 工作流与 Agent 策略</h4>
+              <p>动态路由编排 · 上下文与知识库治理 · 人机协同纠偏</p>
+            </div>
+            <div class="cap-item">
+              <div class="cap-num">02 / DESIGN ENGINEERING</div>
+              <h4>设计工程化交付</h4>
+              <p>UI/UX Skill · 项目仓组件复用 · 源码契约与布局验收</p>
+            </div>
+            <div class="cap-item">
+              <div class="cap-num">03 / COMPLEX B2B UX</div>
+              <h4>复杂 B 端体验底盘</h4>
+              <p>多角色权限建模 · 一线跟岗用研（20+ 门店）· 流程重构</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="side-subhead"><span>工具与技术</span><small>STACK</small></div>
+            <div class="tag-grid">
+              <span>Figma</span><span>MasterGo</span><span>Codex</span><span>Claude Code</span><span>HTML / CSS / JS</span><span>Agent / Skill</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="side-subhead"><span>教育经历</span><small>EDU</small></div>
+            <div class="edu-text">
+              <strong>湖南工学院</strong><br>
+              信息与计算科学 · 本科<br>
+              <span style="font-family:var(--mono);font-size:11px;color:var(--ink-3);">2016 – 2020</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="side-subhead"><span>绩效与荣誉</span><small>AWARDS</small></div>
+            <div class="honor-list">
+              <div class="honor-hero">
+                <strong>OPPO“闪光之星”</strong>
+                <span>AI 特战队优秀个人</span>
+              </div>
+              <div class="honor-row"><span>2026 半年度绩效</span><b>A</b></div>
+              <div class="honor-row"><span>2025 年度绩效</span><b>B+</b></div>
+              <div class="honor-row"><span>2024 创新项目奖</span><b>ChatU</b></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer class="running-foot">
+      <span>WEN BOWEN / AI-NATIVE DESIGN</span>
+      <span>PAGE 01 OF 02</span>
+    </footer>
+  </article>
+
+  <!-- ==================== A4 PAGE 2 ==================== -->
+  <article class="sheet" id="page2">
+    <div class="ghost-mark" aria-hidden="true">02</div>
+
+    <div class="running-head">
+      <span class="accent-label">AI NATIVE / SELECTED PRACTICE</span>
+      <span>PROJECT · 02 / 02</span>
+    </div>
+
+    <div class="sheet-body">
+      <header class="p2-title-row">
+        <div>
+          <h2>企业 AI-Native 设计交付体系</h2>
+          <p class="p2-title-sub">面向多部门协作，贯通“体验判断 → 仓级复用 → 工程交付”的已落地实践</p>
+        </div>
+        <div class="p2-meta-tag">
+          <strong>核心设计与工作流负责</strong>
+          2025.08 – 至今 · OPPO 体系内实践
+        </div>
+      </header>
+
+      <!-- Architectural 5-Step Agent/Skill Rail -->
+      <section class="wf-panel">
+        <div class="wf-head">
+          <strong>多设计 Skill 与研发单仓的 Agent 协同工作流</strong>
+          <span>统一入口按完整度与复杂度自动调度 Skill，上下游共享上下文</span>
+        </div>
+        <div class="wf-rail">
+          <div class="wf-step">
+            <span class="wf-code">01 / AGENT</span>
+            <h4>Agent 动态路由</h4>
+            <p>自动判别复杂度<br>调度对应 Skill</p>
+          </div>
+          <div class="wf-step">
+            <span class="wf-code">02 / UX SKILL</span>
+            <h4>UX / DeepDesign</h4>
+            <p>AI 专家级追问<br>保留约束比方案</p>
+          </div>
+          <div class="wf-step">
+            <span class="wf-code">03 / UI SKILL</span>
+            <h4>UI 仓级实现</h4>
+            <p>AI 复用项目组件<br>按需读库出源码</p>
+          </div>
+          <div class="wf-step active-node">
+            <span class="wf-code">04 / BRIDGE</span>
+            <h4>Bridge 门禁</h4>
+            <p>核验源码与版本<br>自动化布局拦截</p>
+          </div>
+          <div class="wf-step">
+            <span class="wf-code">05 / DEV &amp; KB</span>
+            <h4>合入与回流</h4>
+            <p>分支交研发审核<br>经验沉淀进知识</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Twin Engine Architecture -->
+      <section class="twin-grid">
+        <div class="engine-col">
+          <h3>UX Skill <span>AI 体验判断与决策</span></h3>
+          <p class="engine-lead">当界面生成变得廉价，把资深体验判断固化为可复用能力。</p>
+          <dl class="engine-dl">
+            <dt>输入</dt><dd>自然语言、PRD、现有页面或业务材料（允许不完整）。</dd>
+            <dt>判断</dt><dd>调用<strong>项目专属画像</strong>与<strong>旧系统保留约束</strong>，由 AI 专家追问（DeepDesign Skill）结合人机纠偏明确边界。</dd>
+            <dt>输出</dt><dd>附设计依据、适用场景、改动代价与沟通要点的多方案可交互原型。</dd>
+          </dl>
+        </div>
+        <div class="engine-col">
+          <h3>UI Skill <span>仓级复用与工程交付</span></h3>
+          <p class="engine-lead">让 AI 生成代码贴合真实业务仓，团队可评审、研发可续写。</p>
+          <dl class="engine-dl">
+            <dt>输入</dt><dd>确认后的 UX Skill 产物、PRD、截图或现有业务代码仓。</dd>
+            <dt>执行</dt><dd><strong>AI 优先检索并复用项目仓既有页面与业务组件</strong>，缺失时回退公共规范，按任务按需读库。</dd>
+            <dt>输出</dt><dd>符合项目结构的页面源码、交接清单与自动化布局验收记录。</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 3 Landed Universal Enterprise Solutions -->
+      <div class="p2-bar">
+        <span>已落地的企业级共性难题与解法</span>
+        <small>PROVEN &amp; LANDED</small>
+      </div>
+      <section class="landed-rows">
+        <div class="landed-row">
+          <div class="landed-left">
+            <span class="num">01 /</span>
+            <strong>突破生成可用性瓶颈</strong>
+          </div>
+          <div class="landed-right">
+            <h4>从“强套公共组件、全量查库慢”到“项目仓优先 + 按任务读取”</h4>
+            <p>针对早期硬套公共规范丢失业务专用行为、全量查库耗时高且偶发选错的共性痛点，重构为<strong>项目仓组件优先、知识分类精准命名按需加载、复查范围绑定实际改动</strong>，并带 3 位同事分工维护知识库；默认流程由 <strong>7 段缩至 4 段</strong>，平均周期由 <strong>~20 分钟降至 10 分钟</strong>，产品内部评审合格率 <strong>80%+</strong>。</p>
+          </div>
+        </div>
+
+        <div class="landed-row">
+          <div class="landed-left">
+            <span class="num">02 /</span>
+            <strong>打通体验与工程闭环</strong>
+          </div>
+          <div class="landed-right">
+            <h4>补齐“画得完整但体验错位”与“生成稿难进研发仓”两道断层</h4>
+            <p>由真实评审暴露的优先级错位推动重心从 UI 拓展至 UX Skill 决策，使试点典型方案讨论由 <strong>~2 小时缩至 30 分钟内</strong>、需求沟通由 <strong>~40 轮降至 ~5 轮</strong>；同步负责设计侧接入研发单仓，建立源码版本交接契约与<strong>自动化布局验收门禁</strong>，补齐常规工程测试无法拦截样式偏差的盲区，已有真实业务生成代码经研发审核合入。</p>
+          </div>
+        </div>
+
+        <div class="landed-row">
+          <div class="landed-left">
+            <span class="num">03 /</span>
+            <strong>跨部门落地与赋能</strong>
+          </div>
+          <div class="landed-right">
+            <h4>8 部门 / 30+ 战队首月试点平均提效 72%，个人方法外溢团队</h4>
+            <p>协同推进体系首月承接 <strong>200+ 完整需求</strong>（拆解为 <strong>3,000+ AI 可执行细粒度任务</strong>），后台统计<strong>平均提效 72%</strong>；负责内部 AI 宣讲培训与资料沉淀，带动受训同事自主开展用户调研 Skill 探索，形成团队级可复制能力。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 Highlight Pilot & Optimizing Callouts -->
+      <div class="p2-bar">
+        <span>持续演进 · 规模化亮点能力</span>
+        <small>PILOT &amp; OPTIMIZING</small>
+      </div>
+      <section class="pilot-row">
+        <div class="pilot-item">
+          <div class="pilot-top">
+            <h4>UI Skill 规范规模化升级</h4>
+            <span class="pilot-pill">试点优化中</span>
+          </div>
+          <p>应对多部门扩至 C 端、业务抗拒重规范及散乱 AI 仓识别失准，探索<strong>“7–8 套默认模板 + 最小 Token 骨架 + 按业务/代码仓一次性固化专属规范”</strong>。</p>
+        </div>
+        <div class="pilot-item cca">
+          <div class="pilot-top">
+            <h4>CCA 团队共脑知识库</h4>
+            <span class="pilot-pill">试点优化中</span>
+          </div>
+          <p>解决跨会议与多 AI 会话的依据断层，建立 AI 辅助维护的共享上下文仓（已积累 <strong>93 条编号记录</strong>），以 <strong>Main / Candidate / Exploration / Pending 四态治理</strong>严分“建议”与“生效共识”。</p>
+        </div>
+      </section>
+
+      <div class="pointer-strip">
+        <b>PORTFOLIO / CASE DETAILS</b>
+        <span>完整实战案例、真实评审对比、双 Skill 交互原型与工程门禁验证详见作品集（面试可现场演示）</span>
+      </div>
+    </div>
+
+    <footer class="running-foot">
+      <span>WEN BOWEN / AI-NATIVE PRACTICE</span>
+      <span>PAGE 02 OF 02</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>
