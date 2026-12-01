@@ -4,27 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="文博文 · AI 产品体验设计师｜6 年以上复杂 B 端与多角色系统设计经验，主导企业级 AI-Native 设计工作流与工程化交付。">
-<meta property="og:title" content="文博文｜AI 产品体验设计师 · 简历">
-<meta property="og:description" content="6 年以上复杂 B 端与企业 AI-Native 设计交付经验｜OPPO 高级交互设计师">
+<meta name="description" content="文博文 · 高级交互设计师 / AI 产品体验设计师｜6 年以上复杂 B 端与企业级 AI-Native 设计研发工作流实战经验。">
+<meta property="og:title" content="文博文｜AI 产品体验设计师 · 个人简历">
+<meta property="og:description" content="6+ 年复杂 B 端与企业级 AI-Native 设计工作流实战｜OPPO 高级交互设计师">
 <meta property="og:type" content="website">
 <title>文博文｜AI 产品体验设计师 · 简历</title>
 <style>
+
   :root {
-    --canvas: #E9ECF1;
+    --canvas: #F3F5FA;
     --paper: #FFFFFF;
+    --tint: #F7F9FD;
+    --tint-2: #EEF2FA;
     --stone: #F6F7FA;
     --stone-2: #F0F2F6;
-    --hairline: #E3E7EF;
-    --rule: #CBD3E1;
+    --hairline: #E6EBF3;
+    --rule: #CFD7E6;
     --ink: #0B1020;
-    --ink-2: #364154;
-    --ink-3: #6C778C;
+    --ink-2: #38445B;
+    --ink-3: #717E96;
     --cobalt: #1B4DFF;
-    --cobalt-deep: #153CC9;
+    --cobalt-deep: #143CC7;
+    --cobalt-soft: #EEF3FF;
     --cobalt-wash: #F2F6FF;
+    --cobalt-line: rgba(27, 77, 255, 0.2);
     --vermilion: #E5483B;
     --teal: #0D7A6F;
+    --teal-soft: #ECF9F6;
     --teal-wash: #F2FAF8;
     --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
     --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
@@ -37,57 +43,941 @@
     background: var(--canvas);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 12.5px;
-    line-height: 1.62;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Screen Control Bar */
-  .toolbar {
+  /* Unified Sticky Topbar with Clean Segmented Mode Tabs */
+  .top-bar {
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: 50;
+    min-height: 58px;
     background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(14px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(11, 16, 32, 0.08);
-    padding: 10px 24px;
-    display: flex;
-    flex-wrap: wrap;
+    padding: 8px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
   }
-  .tb-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .tb-note { font-size: 12px; color: var(--ink-3); }
-  .btn {
+  .tb-left { justify-self: start; display: flex; align-items: center; gap: 10px; }
+  .tb-brand { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: 0.01em; white-space: nowrap; }
+  .tb-brand small { font-weight: 500; color: var(--ink-3); font-size: 12px; margin-left: 6px; }
+  .tb-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
+
+  .mode-tabs {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    padding: 3.5px;
+    border-radius: 10px;
+    background: #EEF2F8;
+    border: 1px solid rgba(11, 16, 32, 0.06);
+    gap: 3px;
+  }
+  .mode-tab {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 7.5px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .mode-tab:hover { color: var(--ink); }
+  .mode-tab.active {
+    background: #FFFFFF;
+    color: var(--cobalt);
+    box-shadow: 0 2px 8px rgba(11, 16, 32, 0.08);
+    font-weight: 700;
+  }
+
+  .tb-btn {
     border: 1px solid var(--rule);
     background: var(--paper);
     color: var(--ink-2);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: 7px 14px;
+    border-radius: 8.5px;
     cursor: pointer;
     text-decoration: none;
     font-family: inherit;
     transition: all 0.16s ease;
+    white-space: nowrap;
   }
-  .btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
-  .btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
-  .btn.primary:hover { background: var(--cobalt-deep); color: #fff; }
+  .tb-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .tb-btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .tb-btn.primary:hover { background: var(--cobalt-deep); color: #fff; }
 
-  /* A4 Sheet Stack (Exact 210mm x 297mm = 794px x 1123px at 96dpi) */
-  .sheets {
-    width: 794px;
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Scope root typography cleanly per view */
+  .view-new { font-size: 14.5px; line-height: 1.78; }
+  .view-classic { font-size: 12.5px; line-height: 1.62; }
+  .view-new .portfolio-note-inline {
+    padding: 11px 14px;
+    border-radius: 9px;
+    background: var(--paper);
+    border: 1px dashed var(--rule);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 780px) {
+    .top-bar {
+      padding: 8px 14px;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+    }
+    .tb-brand small { display: none; }
+    .mode-tab { font-size: 12px; padding: 5.5px 10px; }
+    .tb-btn { font-size: 12px; padding: 6px 10px; }
+  }
+  @media (max-width: 520px) {
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .mode-tabs { order: 3; width: 100%; justify-content: center; }
+    .mode-tab { flex: 1; text-align: center; }
+  }
+
+  /* Clean Print Rules: prints ONLY whichever tab is active */
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    body { background: #fff !important; }
+    .top-bar { display: none !important; }
+    .tab-pane { display: none !important; }
+    .tab-pane.active { display: block !important; }
+
+    /* When New Responsive View is printed */
+    body[data-tab="new"] .view-new { font-size: 12px; line-height: 1.6; }
+    body[data-tab="new"] .view-new .resume-shell {
+      max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+    }
+    body[data-tab="new"] .view-new .resume-inner { padding: 12mm 13mm; }
+    body[data-tab="new"] .view-new .r-section { margin-top: 22px; }
+    body[data-tab="new"] .view-new .hero-banner,
+    body[data-tab="new"] .view-new .kpi-card,
+    body[data-tab="new"] .view-new .cap-card,
+    body[data-tab="new"] .view-new .job,
+    body[data-tab="new"] .view-new .wf-canvas,
+    body[data-tab="new"] .view-new .pr-card,
+    body[data-tab="new"] .view-new .oc-card,
+    body[data-tab="new"] .view-new .info-panel {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    body[data-tab="new"] .view-new .portfolio-cta { display: none; }
+
+    /* When Classic A4 2-Page View is printed */
+    body[data-tab="classic"] .view-classic .sheets { width: 210mm; margin: 0; gap: 0; }
+    body[data-tab="classic"] .view-classic .sheet {
+      width: 210mm; height: 297mm; box-shadow: none;
+      page-break-after: always; break-after: page;
+    }
+    body[data-tab="classic"] .view-classic .sheet:last-child {
+      page-break-after: auto; break-after: auto;
+    }
+  }
+
+
+/* ==================== NEW SPACIOUS RESPONSIVE EDITION ==================== */
+.view-new .resume-shell {
+  max-width: 900px;
+    margin: 32px auto 76px;
+    background: var(--paper);
+    border-radius: 20px;
+    border: 1px solid rgba(11, 16, 32, 0.06);
+    box-shadow: 0 4px 12px rgba(11, 16, 32, 0.04), 0 24px 60px rgba(11, 16, 32, 0.07);
+    overflow: hidden;
+    position: relative;
+}
+.view-new .resume-shell::before {
+  content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cobalt) 0%, #4E82FF 52%, rgba(56, 189, 248, 0.25) 100%);
+}
+.view-new .resume-inner {
+  padding: 48px 56px 52px;
+}
+.view-new .r-section {
+  margin-top: 52px;
+}
+.view-new .r-section:first-child {
+  margin-top: 0;
+}
+.view-new .sec-head {
+  display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 24px;
+}
+.view-new .sec-head h2 {
+  margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.view-new .sec-head h2::before {
+  content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 99px;
+    background: var(--cobalt);
+    display: inline-block;
+}
+.view-new .sec-head small {
+  font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+}
+.view-new .hero-banner {
+  border-radius: 16px;
+    background:
+      radial-gradient(ellipse 52% 95% at 6% 0%, rgba(27, 77, 255, 0.08) 0%, rgba(27, 77, 255, 0) 70%),
+      radial-gradient(ellipse 46% 90% at 94% 100%, rgba(56, 189, 248, 0.085) 0%, rgba(56, 189, 248, 0) 72%),
+      linear-gradient(125deg, rgba(244, 247, 255, 0.92) 0%, rgba(251, 252, 255, 0.78) 55%, rgba(241, 246, 255, 0.9) 100%);
+    border: 1px solid rgba(27, 77, 255, 0.13);
+    padding: 30px 34px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+}
+.view-new .hb-name-row {
+  display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.view-new .hb-name-row h1 {
+  margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+}
+.view-new .hb-en {
+  font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--cobalt);
+    opacity: 0.75;
+}
+.view-new .hb-pills {
+  display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.view-new .hb-pills span {
+  font-size: 12px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(27, 77, 255, 0.16);
+    color: var(--cobalt-deep);
+}
+.view-new .hb-pills span.accent {
+  background: linear-gradient(135deg, #275BFF 0%, var(--cobalt) 100%);
+    border-color: transparent;
+    color: #fff;
+}
+.view-new .hb-thesis {
+  margin: 0;
+    font-size: 14.2px;
+    line-height: 1.65;
+    color: var(--ink-2);
+}
+.view-new .hb-meta {
+  padding-left: 26px;
+    border-left: 1px solid rgba(27, 77, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    white-space: nowrap;
+}
+.view-new .hb-meta-row {
+  display: grid;
+    grid-template-columns: 58px auto;
+    gap: 10px;
+    align-items: baseline;
+}
+.view-new .hb-meta-row small {
+  font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+}
+.view-new .hb-meta-row strong, .view-new .hb-meta-row a {
+  font-family: var(--mono);
+    font-size: 12.6px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+.view-new .hb-meta-row a:hover {
+  color: var(--cobalt);
+}
+.view-new .kpi-strip {
+  margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+.view-new .kpi-card {
+  background: var(--tint);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+.view-new .kpi-card.hl {
+  background: linear-gradient(160deg, #F4F8FF 0%, #EDF3FF 100%);
+    border-color: rgba(27, 77, 255, 0.2);
+}
+.view-new .kpi-num {
+  font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 5px;
+}
+.view-new .kpi-card.hl .kpi-num {
+  color: var(--cobalt);
+}
+.view-new .kpi-lbl {
+  font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+    line-height: 1.3;
+}
+.view-new .kpi-sub {
+  font-size: 11.5px;
+    color: var(--ink-3);
+    margin-top: 3px;
+}
+.view-new .kpi-bar {
+  height: 4px;
+    border-radius: 999px;
+    background: rgba(27, 77, 255, 0.12);
+    overflow: hidden;
+    margin-top: 8px;
+}
+.view-new .kpi-bar i {
+  display: block;
+    width: 72%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cobalt) 0%, #38BDF8 100%);
+}
+.view-new .cap-grid {
+  display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+.view-new .cap-card {
+  background: var(--tint);
+    border: 1px solid var(--hairline);
+    border-radius: 13px;
+    padding: 18px 20px;
+}
+.view-new .cap-tag {
+  font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cobalt);
+    margin-bottom: 6px;
+}
+.view-new .cap-card h3 {
+  margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+}
+.view-new .cap-card p {
+  margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-2);
+}
+.view-new .stack-row {
+  display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: #FAFBFD;
+    border: 1px solid var(--hairline);
+}
+.view-new .stack-label {
+  font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-right: 4px;
+}
+.view-new .stack-pill {
+  font-family: var(--mono);
+    font-size: 11.8px;
+    font-weight: 600;
+    padding: 3.5px 10px;
+    border-radius: 6px;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    color: var(--ink-2);
+}
+.view-new .exp-spine {
+  position: relative;
+    padding-left: 24px;
+    border-left: 2px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+.view-new .job {
+  position: relative;
+}
+.view-new .job::before {
+  content: "";
+    position: absolute;
+    left: -31px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2.5px solid var(--rule);
+}
+.view-new .job.current::before {
+  background: var(--cobalt);
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 4px var(--cobalt-soft);
+}
+.view-new .job-head {
+  display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 4px;
+}
+.view-new .job-head h3 {
+  margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+}
+.view-new .job-head time {
+  font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+}
+.view-new .job.current .job-head time {
+  color: var(--cobalt);
+}
+.view-new .job-role {
+  font-size: 13.8px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+}
+.view-new .job.current .job-role {
+  color: var(--cobalt-deep);
+}
+.view-new .clean-bullets {
+  margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.view-new .clean-bullets li {
+  position: relative;
+    padding-left: 16px;
+    font-size: 14.2px;
+    line-height: 1.76;
+    color: var(--ink-2);
+}
+.view-new .clean-bullets li::before {
+  content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    opacity: 0.7;
+}
+.view-new .clean-bullets li strong {
+  color: var(--ink); font-weight: 700;
+}
+.view-new .num-hi {
+  color: var(--cobalt-deep); font-weight: 700;
+}
+.view-new .flag-sub {
+  margin: -12px 0 22px;
+    font-size: 14px;
+    color: var(--ink-3);
+    line-height: 1.65;
+}
+.view-new .wf-canvas {
+  background:
+      radial-gradient(ellipse 50% 80% at 50% 0%, rgba(27, 77, 255, 0.055) 0%, rgba(27, 77, 255, 0) 75%),
+      var(--tint);
+    border: 1px solid rgba(27, 77, 255, 0.13);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+}
+.view-new .wf-top {
+  display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.view-new .wf-top strong {
+  font-size: 13.8px; font-weight: 800; color: var(--ink);
+}
+.view-new .wf-legend {
+  display: flex;
+    gap: 14px;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+}
+.view-new .wf-legend span {
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.view-new .wf-legend i {
+  width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+}
+.view-new .wf-nodes {
+  display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+.view-new .wf-node {
+  position: relative;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 11px;
+    padding: 13px 12px;
+    box-shadow: 0 2px 8px rgba(11, 16, 32, 0.025);
+}
+.view-new .wf-node.hub {
+  border-color: rgba(27, 77, 255, 0.42);
+    background: linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%);
+    box-shadow: 0 6px 16px rgba(27, 77, 255, 0.07);
+}
+.view-new .wf-node:not(:last-child)::after {
+  content: "→";
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #9EB2D8;
+    z-index: 2;
+}
+.view-new .wf-ico-row {
+  display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+.view-new .wf-idx {
+  font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-3);
+}
+.view-new .wf-node.hub .wf-idx {
+  color: var(--cobalt);
+}
+.view-new .wf-node h4 {
+  margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+}
+.view-new .wf-node p {
+  margin: 0;
+    font-size: 11.8px;
+    line-height: 1.55;
+    color: var(--ink-3);
+}
+.view-new .practice-grid {
+  display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+.view-new .pr-card {
+  background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 13px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+}
+.view-new .pr-card::before {
+  content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: linear-gradient(180deg, var(--cobalt) 0%, #60A5FA 100%);
+    opacity: 0.8;
+}
+.view-new .pr-card.pilot {
+  background: linear-gradient(135deg, #F7FAFF 0%, #F4FAF8 100%);
+    border-style: dashed;
+    border-color: #B8CAE6;
+}
+.view-new .pr-card.pilot::before {
+  background: linear-gradient(180deg, var(--teal) 0%, #38BDF8 100%);
+}
+.view-new .pr-top {
+  display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.view-new .pr-num {
+  font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cobalt);
+    letter-spacing: 0.05em;
+}
+.view-new .pr-metric {
+  font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+    white-space: nowrap;
+}
+.view-new .pr-pill {
+  font-size: 11px;
+    font-weight: 700;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+}
+.view-new .pr-card h3 {
+  margin: 0 0 8px;
+    font-size: 15.2px;
+    font-weight: 800;
+    color: var(--ink);
+}
+.view-new .pr-card p {
+  margin: 0;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--ink-2);
+}
+.view-new .pr-card strong {
+  color: var(--ink);
+}
+.view-new .other-grid {
+  display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.view-new .oc-card {
+  padding: 20px 20px 22px;
+    border-radius: 14px;
+    background: linear-gradient(155deg, #FAFCFF 0%, #F4F7FC 100%);
+    border: 1px solid var(--hairline);
+}
+.view-new .oc-head {
+  display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.view-new .oc-3d-slot {
+  width: 44px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+.view-new .oc-3d {
+  width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 3px 6px rgba(27, 77, 255, 0.12));
+}
+.view-new .oc-3d.wide {
+  width: 42px;
+    height: 42px;
+}
+.view-new .oc-meta {
+  font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+}
+.view-new .oc-card h4 {
+  margin: 0;
+    font-size: 14.8px;
+    font-weight: 800;
+    color: var(--ink);
+}
+.view-new .oc-card p {
+  margin: 0;
+    font-size: 13.2px;
+    line-height: 1.68;
+    color: var(--ink-2);
+}
+.view-new .bottom-grid {
+  display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+}
+.view-new .info-panel {
+  background: var(--tint);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 22px 24px;
+}
+.view-new .panel-title {
+  display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+}
+.view-new .panel-title h3 {
+  margin: 0; font-size: 15.5px; font-weight: 800;
+}
+.view-new .panel-title small {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3);
+}
+.view-new .award-hero {
+  padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--cobalt-soft);
+    border: 1px solid var(--cobalt-line);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.view-new .award-hero strong {
+  font-size: 14px; color: var(--cobalt-deep);
+}
+.view-new .award-hero span {
+  font-size: 12px; color: var(--ink-2); font-weight: 600;
+}
+.view-new .award-list {
+  display: flex;
+    flex-direction: column;
+}
+.view-new .award-row {
+  display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 2px;
+    border-bottom: 1px dashed var(--hairline);
+    font-size: 13.5px;
+    color: var(--ink-2);
+}
+.view-new .award-row:last-child {
+  border-bottom: 0; padding-bottom: 0;
+}
+.view-new .award-row b {
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+}
+.view-new .edu-box {
+  font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin-bottom: 18px;
+}
+.view-new .edu-box strong {
+  color: var(--ink); font-size: 16px;
+}
+.view-new .edu-box small {
+  display: block; font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 3px;
+}
+.view-new .portfolio-cta {
+  display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--cobalt-line);
+    text-decoration: none;
+    color: var(--cobalt-deep);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.16s ease;
+}
+.view-new .portfolio-cta:hover {
+  background: var(--cobalt);
+    color: #fff;
+    border-color: var(--cobalt);
+}
+.view-new .resume-foot {
+  margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+}
+@media (max-width: 780px) {
+.view-new .resume-shell {
+  margin: 12px 10px 44px; border-radius: 16px;
+}
+.view-new .resume-inner {
+  padding: 24px 18px 32px;
+}
+.view-new .r-section {
+  margin-top: 40px;
+}
+.view-new .sec-head {
+  margin-bottom: 18px; padding-bottom: 10px;
+}
+.view-new .sec-head h2 {
+  font-size: 17px;
+}
+.view-new .hero-banner {
+  padding: 22px 18px;
+      grid-template-columns: 1fr;
+      gap: 18px;
+}
+.view-new .hb-name-row h1 {
+  font-size: 28px;
+}
+.view-new .hb-thesis {
+  font-size: 13.8px;
+}
+.view-new .hb-meta {
+  padding-left: 0;
+      border-left: 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(27, 77, 255, 0.14);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      white-space: normal;
+}
+.view-new .kpi-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+}
+.view-new .kpi-card {
+  padding: 14px 15px;
+}
+.view-new .kpi-num {
+  font-size: 23px;
+}
+.view-new .cap-grid, .view-new .practice-grid, .view-new .other-grid, .view-new .bottom-grid {
+  grid-template-columns: 1fr;
+      gap: 14px;
+}
+.view-new .wf-canvas {
+  padding: 16px 15px;
+}
+.view-new .wf-nodes {
+  grid-template-columns: 1fr; gap: 10px;
+}
+.view-new .wf-node:not(:last-child)::after {
+  content: "↓";
+      right: auto;
+      left: 50%;
+      top: auto;
+      bottom: -11px;
+      transform: translateX(-50%);
+}
+.view-new .exp-spine {
+  padding-left: 18px; gap: 30px;
+}
+.view-new .job::before {
+  left: -24.5px; width: 10px; height: 10px;
+}
+.view-new .job-head h3 {
+  font-size: 16.5px;
+}
+.view-new .clean-bullets {
+  gap: 11px;
+}
+.view-new .clean-bullets li {
+  font-size: 13.8px; line-height: 1.72;
+}
+}
+
+/* ==================== CLASSIC 2-PAGE A4 EDITION ==================== */
+.view-classic .sheets {
+  width: 794px;
     margin: 24px auto 64px;
     display: flex;
     flex-direction: column;
     gap: 28px;
-  }
-  .sheet {
-    position: relative;
+}
+.view-classic .sheet {
+  position: relative;
     width: 794px;
     height: 1123px;
     background: var(--paper);
@@ -96,17 +986,15 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-  }
-  .sheet-body {
-    flex: 1;
+}
+.view-classic .sheet-body {
+  flex: 1;
     display: flex;
     flex-direction: column;
     min-height: 0;
-  }
-
-  /* Subtle Architectural Watermark (Designer Signature) */
-  .ghost-mark {
-    position: absolute;
+}
+.view-classic .ghost-mark {
+  position: absolute;
     top: 40px;
     right: 40px;
     font-family: var(--sans);
@@ -117,11 +1005,9 @@
     color: rgba(27, 77, 255, 0.048);
     pointer-events: none;
     user-select: none;
-  }
-
-  /* Top Running Header */
-  .running-head {
-    display: flex;
+}
+.view-classic .running-head {
+  display: flex;
     justify-content: space-between;
     align-items: center;
     padding-bottom: 8px;
@@ -132,68 +1018,66 @@
     font-weight: 600;
     letter-spacing: 0.16em;
     color: var(--ink-3);
-  }
-  .running-head .accent-label { color: var(--cobalt); }
-
-  /* Page 1 Identity Header */
-  .id-block {
-    position: relative;
+}
+.view-classic .running-head .accent-label {
+  color: var(--cobalt);
+}
+.view-classic .id-block {
+  position: relative;
     margin-bottom: 13px;
-  }
-  .id-name-line {
-    display: flex;
+}
+.view-classic .id-name-line {
+  display: flex;
     align-items: baseline;
     gap: 10px;
-  }
-  .id-name-line h1 {
-    margin: 0;
+}
+.view-classic .id-name-line h1 {
+  margin: 0;
     font-size: 30px;
     font-weight: 800;
     letter-spacing: -0.025em;
     line-height: 1.15;
     color: var(--ink);
-  }
-  .id-slash {
-    color: var(--cobalt);
+}
+.view-classic .id-slash {
+  color: var(--cobalt);
     font-weight: 300;
     font-size: 24px;
-  }
-  .id-role {
-    font-size: 18px;
+}
+.view-classic .id-role {
+  font-size: 18px;
     font-weight: 700;
     color: var(--cobalt);
     letter-spacing: -0.01em;
-  }
-  .id-sub {
-    margin: 4px 0 8px;
+}
+.view-classic .id-sub {
+  margin: 4px 0 8px;
     font-size: 12px;
     color: var(--ink-2);
     letter-spacing: 0.01em;
-  }
-  .contact-strip {
-    display: flex;
+}
+.view-classic .contact-strip {
+  display: flex;
     align-items: center;
     gap: 18px;
     font-family: var(--mono);
     font-size: 11px;
     color: var(--ink-2);
-  }
-  .contact-item {
-    display: inline-flex;
+}
+.view-classic .contact-item {
+  display: inline-flex;
     align-items: center;
     gap: 6px;
-  }
-  .v-tick {
-    width: 2.5px;
+}
+.view-classic .v-tick {
+  width: 2.5px;
     height: 10px;
     border-radius: 1px;
     background: var(--vermilion);
     display: inline-block;
-  }
-
-  /* Editorial Thesis Band */
-  .thesis-band {
-    display: grid;
+}
+.view-classic .thesis-band {
+  display: grid;
     grid-template-columns: 1.48fr 1fr;
     gap: 20px;
     padding: 10px 0;
@@ -201,187 +1085,193 @@
     border-bottom: 1px solid var(--hairline);
     margin-bottom: 14px;
     align-items: center;
-  }
-  .thesis-quote {
-    margin: 0;
+}
+.view-classic .thesis-quote {
+  margin: 0;
     font-size: 13px;
     font-weight: 700;
     line-height: 1.56;
     color: var(--ink);
     letter-spacing: -0.01em;
-  }
-  .thesis-bio {
-    margin: 0;
+}
+.view-classic .thesis-bio {
+  margin: 0;
     font-size: 11px;
     line-height: 1.55;
     color: var(--ink-2);
     padding-left: 16px;
     border-left: 1px solid var(--hairline);
-  }
-
-  /* Architectural KPI Rail (No Boxitis!) */
-  .kpi-rail {
-    display: grid;
+}
+.view-classic .kpi-rail {
+  display: grid;
     grid-template-columns: 1fr 1fr 1.2fr 1.05fr;
     border: 1px solid var(--hairline);
     background: var(--stone);
     margin-bottom: 16px;
-  }
-  .kpi-cell {
-    padding: 10px 14px 9px;
+}
+.view-classic .kpi-cell {
+  padding: 10px 14px 9px;
     border-right: 1px solid var(--hairline);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-  }
-  .kpi-cell:last-child { border-right: 0; }
-  .kpi-cell.hero {
-    background: var(--cobalt);
+}
+.view-classic .kpi-cell:last-child {
+  border-right: 0;
+}
+.view-classic .kpi-cell.hero {
+  background: var(--cobalt);
     color: #fff;
-  }
-  .kpi-num {
-    font-family: var(--mono);
+}
+.view-classic .kpi-num {
+  font-family: var(--mono);
     font-variant-numeric: tabular-nums;
     font-size: 23px;
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.05;
     color: var(--cobalt);
-  }
-  .kpi-cell.hero .kpi-num { color: #fff; }
-  .kpi-lbl {
-    font-size: 11.2px;
+}
+.view-classic .kpi-cell.hero .kpi-num {
+  color: #fff;
+}
+.view-classic .kpi-lbl {
+  font-size: 11.2px;
     font-weight: 700;
     color: var(--ink);
     margin-top: 4px;
-  }
-  .kpi-cell.hero .kpi-lbl { color: #fff; }
-  .kpi-sub {
-    font-size: 10px;
+}
+.view-classic .kpi-cell.hero .kpi-lbl {
+  color: #fff;
+}
+.view-classic .kpi-sub {
+  font-size: 10px;
     color: var(--ink-3);
     margin-top: 1px;
-  }
-  .kpi-cell.hero .kpi-sub { color: rgba(255, 255, 255, 0.80); }
-
-  /* Page 1 Two-Column Swiss Grid */
-  .p1-grid {
-    display: grid;
+}
+.view-classic .kpi-cell.hero .kpi-sub {
+  color: rgba(255, 255, 255, 0.80);
+}
+.view-classic .p1-grid {
+  display: grid;
     grid-template-columns: 1.94fr 1fr;
     gap: 26px;
     flex: 1;
-  }
-
-  .sec-heading {
-    display: flex;
+}
+.view-classic .sec-heading {
+  display: flex;
     justify-content: space-between;
     align-items: baseline;
     padding-bottom: 5px;
     border-bottom: 1.5px solid var(--ink);
     margin: 0 0 10px;
-  }
-  .sec-heading span {
-    font-size: 12.8px;
+}
+.view-classic .sec-heading span {
+  font-size: 12.8px;
     font-weight: 800;
     letter-spacing: 0.02em;
     color: var(--ink);
-  }
-  .sec-heading small {
-    font-family: var(--mono);
+}
+.view-classic .sec-heading small {
+  font-family: var(--mono);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--cobalt);
-  }
-
-  /* Jobs */
-  .job { margin-bottom: 12px; }
-  .job:last-child { margin-bottom: 0; }
-  .job-top {
-    display: flex;
+}
+.view-classic .job {
+  margin-bottom: 12px;
+}
+.view-classic .job:last-child {
+  margin-bottom: 0;
+}
+.view-classic .job-top {
+  display: flex;
     justify-content: space-between;
     align-items: baseline;
     margin-bottom: 1px;
-  }
-  .job-top h3 {
-    margin: 0;
+}
+.view-classic .job-top h3 {
+  margin: 0;
     font-size: 13.5px;
     font-weight: 800;
     color: var(--ink);
-  }
-  .job-top time {
-    font-family: var(--mono);
+}
+.view-classic .job-top time {
+  font-family: var(--mono);
     font-size: 10.5px;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
-  }
-  .job-role {
-    font-size: 11.2px;
+}
+.view-classic .job-role {
+  font-size: 11.2px;
     font-weight: 600;
     color: var(--cobalt);
     margin-bottom: 5px;
-  }
-
-  /* Custom Editorial Bullet List */
-  .ed-list {
-    list-style: none;
+}
+.view-classic .ed-list {
+  list-style: none;
     margin: 0;
     padding: 0;
-  }
-  .ed-list li {
-    position: relative;
+}
+.view-classic .ed-list li {
+  position: relative;
     padding-left: 11px;
     margin-bottom: 4.5px;
     font-size: 11.2px;
     line-height: 1.54;
     color: var(--ink-2);
     text-wrap: pretty;
-  }
-  .ed-list li:last-child { margin-bottom: 0; }
-  .ed-list li::before {
-    content: "";
+}
+.view-classic .ed-list li:last-child {
+  margin-bottom: 0;
+}
+.view-classic .ed-list li::before {
+  content: "";
     position: absolute;
     left: 0;
     top: 6.5px;
     width: 4px;
     height: 4px;
     background: var(--cobalt);
-  }
-  .ed-list strong { color: var(--ink); font-weight: 700; }
-
-  /* Right Sidebar */
-  .side-col {
-    display: flex;
+}
+.view-classic .ed-list strong {
+  color: var(--ink); font-weight: 700;
+}
+.view-classic .side-col {
+  display: flex;
     flex-direction: column;
     gap: 12px;
-  }
-  .cap-item {
-    padding-bottom: 6px;
+}
+.view-classic .cap-item {
+  padding-bottom: 6px;
     margin-bottom: 6px;
     border-bottom: 1px solid var(--hairline);
-  }
-  .cap-item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-  .cap-num {
-    font-family: var(--mono);
+}
+.view-classic .cap-item:last-child {
+  border-bottom: 0; margin-bottom: 0; padding-bottom: 0;
+}
+.view-classic .cap-num {
+  font-family: var(--mono);
     font-size: 9.8px;
     font-weight: 700;
     color: var(--cobalt);
     letter-spacing: 0.04em;
-  }
-  .cap-item h4 {
-    margin: 1px 0 2px;
+}
+.view-classic .cap-item h4 {
+  margin: 1px 0 2px;
     font-size: 11.8px;
     font-weight: 700;
     color: var(--ink);
-  }
-  .cap-item p {
-    margin: 0;
+}
+.view-classic .cap-item p {
+  margin: 0;
     font-size: 10.8px;
     line-height: 1.48;
     color: var(--ink-2);
-  }
-
-  .side-subhead {
-    font-size: 11px;
+}
+.view-classic .side-subhead {
+  font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.04em;
     color: var(--ink);
@@ -391,130 +1281,138 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-  .side-subhead small {
-    font-family: var(--mono);
+}
+.view-classic .side-subhead small {
+  font-family: var(--mono);
     font-size: 8.8px;
     color: var(--ink-3);
     letter-spacing: 0.12em;
-  }
-
-  .tag-grid {
-    display: flex;
+}
+.view-classic .tag-grid {
+  display: flex;
     flex-wrap: wrap;
     gap: 4px;
-  }
-  .tag-grid span {
-    font-family: var(--mono);
+}
+.view-classic .tag-grid span {
+  font-family: var(--mono);
     font-size: 10.2px;
     color: var(--ink-2);
     padding: 2px 6.5px;
     background: var(--stone);
     border: 1px solid var(--hairline);
-  }
-
-  .edu-text {
-    font-size: 11.2px;
+}
+.view-classic .edu-text {
+  font-size: 11.2px;
     color: var(--ink-2);
     line-height: 1.52;
-  }
-  .edu-text strong { color: var(--ink); font-size: 11.8px; }
-
-  .honor-list {
-    display: flex;
+}
+.view-classic .edu-text strong {
+  color: var(--ink); font-size: 11.8px;
+}
+.view-classic .honor-list {
+  display: flex;
     flex-direction: column;
     gap: 4px;
     font-size: 11px;
     color: var(--ink-2);
-  }
-  .honor-hero {
-    padding: 6px 9px;
+}
+.view-classic .honor-hero {
+  padding: 6px 9px;
     background: var(--cobalt-wash);
     border-left: 2.5px solid var(--cobalt);
     margin-bottom: 2px;
-  }
-  .honor-hero strong { display: block; color: var(--cobalt); font-size: 11.5px; line-height: 1.35; }
-  .honor-hero span { font-size: 10.2px; color: var(--ink-2); }
-  .honor-row {
-    display: flex;
+}
+.view-classic .honor-hero strong {
+  display: block; color: var(--cobalt); font-size: 11.5px; line-height: 1.35;
+}
+.view-classic .honor-hero span {
+  font-size: 10.2px; color: var(--ink-2);
+}
+.view-classic .honor-row {
+  display: flex;
     justify-content: space-between;
     font-size: 10.8px;
     padding: 1.5px 0;
     border-bottom: 1px dashed var(--hairline);
-  }
-  .honor-row:last-child { border-bottom: 0; }
-  .honor-row b { font-family: var(--mono); color: var(--ink); }
-
-  /* ==================== PAGE 2 DESIGN ==================== */
-  .p2-title-row {
-    display: flex;
+}
+.view-classic .honor-row:last-child {
+  border-bottom: 0;
+}
+.view-classic .honor-row b {
+  font-family: var(--mono); color: var(--ink);
+}
+.view-classic .p2-title-row {
+  display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: 16px;
     margin-bottom: 14px;
-  }
-  .p2-title-row h2 {
-    margin: 0;
+}
+.view-classic .p2-title-row h2 {
+  margin: 0;
     font-size: 22.5px;
     font-weight: 800;
     letter-spacing: -0.025em;
     line-height: 1.2;
     color: var(--ink);
-  }
-  .p2-title-sub {
-    margin: 4px 0 0;
+}
+.view-classic .p2-title-sub {
+  margin: 4px 0 0;
     font-size: 12.2px;
     font-weight: 600;
     color: var(--cobalt);
-  }
-  .p2-meta-tag {
-    flex-shrink: 0;
+}
+.view-classic .p2-meta-tag {
+  flex-shrink: 0;
     border-left: 2.5px solid var(--vermilion);
     padding-left: 10px;
     font-size: 10.8px;
     line-height: 1.48;
     color: var(--ink-2);
-  }
-  .p2-meta-tag strong { display: block; color: var(--ink); font-size: 11.4px; }
-
-  /* Editorial Agent Workflow Rail */
-  .wf-panel {
-    background: var(--stone);
+}
+.view-classic .p2-meta-tag strong {
+  display: block; color: var(--ink); font-size: 11.4px;
+}
+.view-classic .wf-panel {
+  background: var(--stone);
     border-top: 1.5px solid var(--ink);
     border-bottom: 1px solid var(--hairline);
     padding: 12px 15px 13px;
     margin-bottom: 15px;
-  }
-  .wf-head {
-    display: flex;
+}
+.view-classic .wf-head {
+  display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 10px;
     margin-bottom: 10px;
-  }
-  .wf-head strong { font-size: 12.2px; font-weight: 800; color: var(--ink); white-space: nowrap; }
-  .wf-head span { font-size: 10.6px; color: var(--ink-3); white-space: nowrap; }
-
-  .wf-rail {
-    display: grid;
+}
+.view-classic .wf-head strong {
+  font-size: 12.2px; font-weight: 800; color: var(--ink); white-space: nowrap;
+}
+.view-classic .wf-head span {
+  font-size: 10.6px; color: var(--ink-3); white-space: nowrap;
+}
+.view-classic .wf-rail {
+  display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 11px;
     position: relative;
-  }
-  .wf-step {
-    position: relative;
+}
+.view-classic .wf-step {
+  position: relative;
     background: var(--paper);
     border: 1px solid var(--hairline);
     border-top: 2px solid var(--ink);
     padding: 8px 9px 9px;
-  }
-  .wf-step.active-node {
-    border-top-color: var(--cobalt);
+}
+.view-classic .wf-step.active-node {
+  border-top-color: var(--cobalt);
     background: var(--cobalt-wash);
     border-color: rgba(27, 77, 255, 0.22);
-  }
-  .wf-step:not(:last-child)::after {
-    content: "›";
+}
+.view-classic .wf-step:not(:last-child)::after {
+  content: "›";
     position: absolute;
     right: -9px;
     top: 50%;
@@ -523,9 +1421,9 @@
     font-weight: 700;
     color: var(--cobalt);
     line-height: 1;
-  }
-  .wf-code {
-    font-family: var(--mono);
+}
+.view-classic .wf-code {
+  font-family: var(--mono);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -533,30 +1431,28 @@
     margin-bottom: 3px;
     display: block;
     white-space: nowrap;
-  }
-  .wf-step h4 {
-    margin: 0 0 3px;
+}
+.view-classic .wf-step h4 {
+  margin: 0 0 3px;
     font-size: 11.6px;
     font-weight: 800;
     color: var(--ink);
     white-space: nowrap;
-  }
-  .wf-step p {
-    margin: 0;
+}
+.view-classic .wf-step p {
+  margin: 0;
     font-size: 10.4px;
     line-height: 1.44;
     color: var(--ink-2);
-  }
-
-  /* Twin Engine Columns */
-  .twin-grid {
-    display: grid;
+}
+.view-classic .twin-grid {
+  display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px;
     margin-bottom: 15px;
-  }
-  .engine-col h3 {
-    margin: 0;
+}
+.view-classic .engine-col h3 {
+  margin: 0;
     padding-bottom: 6px;
     border-bottom: 2px solid var(--ink);
     font-size: 13.8px;
@@ -564,120 +1460,124 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-  }
-  .engine-col h3 span {
-    font-size: 11.2px;
+}
+.view-classic .engine-col h3 span {
+  font-size: 11.2px;
     font-weight: 600;
     color: var(--cobalt);
-  }
-  .engine-lead {
-    margin: 5px 0 8px;
+}
+.view-classic .engine-lead {
+  margin: 5px 0 8px;
     font-size: 11px;
     color: var(--ink-3);
-  }
-  .engine-dl {
-    display: grid;
+}
+.view-classic .engine-dl {
+  display: grid;
     grid-template-columns: 34px 1fr;
     gap: 4.5px 9px;
     margin: 0;
     font-size: 11.2px;
     line-height: 1.5;
-  }
-  .engine-dl dt {
-    font-weight: 700;
+}
+.view-classic .engine-dl dt {
+  font-weight: 700;
     color: var(--ink-3);
     font-size: 10.8px;
-  }
-  .engine-dl dd {
-    margin: 0;
+}
+.view-classic .engine-dl dd {
+  margin: 0;
     color: var(--ink-2);
     text-wrap: pretty;
-  }
-  .engine-dl dd strong { color: var(--ink); }
-
-  /* Section Divider */
-  .p2-bar {
-    display: flex;
+}
+.view-classic .engine-dl dd strong {
+  color: var(--ink);
+}
+.view-classic .p2-bar {
+  display: flex;
     justify-content: space-between;
     align-items: baseline;
     padding-bottom: 4px;
     border-bottom: 1.5px solid var(--ink);
     margin-bottom: 2px;
-  }
-  .p2-bar span { font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: 0.02em; }
-  .p2-bar small { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; color: var(--cobalt); }
-
-  /* 3 Landed Editorial Rows */
-  .landed-rows { margin-bottom: 13px; }
-  .landed-row {
-    display: grid;
+}
+.view-classic .p2-bar span {
+  font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: 0.02em;
+}
+.view-classic .p2-bar small {
+  font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; color: var(--cobalt);
+}
+.view-classic .landed-rows {
+  margin-bottom: 13px;
+}
+.view-classic .landed-row {
+  display: grid;
     grid-template-columns: 140px 1fr;
     gap: 16px;
     padding: 8.5px 0;
     border-bottom: 1px solid var(--hairline);
     align-items: start;
-  }
-  .landed-left .num {
-    font-family: var(--mono);
+}
+.view-classic .landed-left .num {
+  font-family: var(--mono);
     font-size: 10px;
     font-weight: 700;
     color: var(--cobalt);
     display: block;
     margin-bottom: 1px;
-  }
-  .landed-left strong {
-    font-size: 12px;
+}
+.view-classic .landed-left strong {
+  font-size: 12px;
     font-weight: 800;
     color: var(--ink);
-  }
-  .landed-right h4 {
-    margin: 0 0 2.5px;
+}
+.view-classic .landed-right h4 {
+  margin: 0 0 2.5px;
     font-size: 12.2px;
     font-weight: 700;
     color: var(--ink);
-  }
-  .landed-right p {
-    margin: 0;
+}
+.view-classic .landed-right p {
+  margin: 0;
     font-size: 11.2px;
     line-height: 1.52;
     color: var(--ink-2);
     text-wrap: pretty;
-  }
-  .landed-right strong { color: var(--ink); }
-
-  /* Pilot & Scaling 2-Column Editorial Callouts */
-  .pilot-row {
-    display: grid;
+}
+.view-classic .landed-right strong {
+  color: var(--ink);
+}
+.view-classic .pilot-row {
+  display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
     margin-top: 8px;
-  }
-  .pilot-item {
-    padding: 9px 12px 10px;
+}
+.view-classic .pilot-item {
+  padding: 9px 12px 10px;
     background: var(--stone);
     border-top: 2px solid var(--cobalt);
     border-right: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
     border-left: 1px solid var(--hairline);
-  }
-  .pilot-item.cca {
-    border-top-color: var(--teal);
-  }
-  .pilot-top {
-    display: flex;
+}
+.view-classic .pilot-item.cca {
+  border-top-color: var(--teal);
+}
+.view-classic .pilot-top {
+  display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
     margin-bottom: 4px;
-  }
-  .pilot-top h4 {
-    margin: 0;
+}
+.view-classic .pilot-top h4 {
+  margin: 0;
     font-size: 11.8px;
     font-weight: 800;
     color: var(--ink);
-  }
-  .pilot-pill {
-    font-family: var(--mono);
+}
+.view-classic .pilot-pill {
+  font-family: var(--mono);
     font-size: 9px;
     font-weight: 700;
     padding: 1.5px 6px;
@@ -685,40 +1585,38 @@
     border: 1px solid rgba(27, 77, 255, 0.28);
     color: var(--cobalt);
     white-space: nowrap;
-  }
-  .pilot-item.cca .pilot-pill {
-    border-color: rgba(13, 122, 111, 0.3);
+}
+.view-classic .pilot-item.cca .pilot-pill {
+  border-color: rgba(13, 122, 111, 0.3);
     color: var(--teal);
-  }
-  .pilot-item p {
-    margin: 0;
+}
+.view-classic .pilot-item p {
+  margin: 0;
     font-size: 11px;
     line-height: 1.5;
     color: var(--ink-2);
     text-wrap: pretty;
-  }
-  .pilot-item strong { color: var(--ink); }
-
-  /* Portfolio Pointer Strip */
-  .pointer-strip {
-    margin-top: auto;
+}
+.view-classic .pilot-item strong {
+  color: var(--ink);
+}
+.view-classic .pointer-strip {
+  margin-top: auto;
     padding-top: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 10.8px;
     color: var(--ink-2);
-  }
-  .pointer-strip b {
-    font-family: var(--mono);
+}
+.view-classic .pointer-strip b {
+  font-family: var(--mono);
     font-size: 9.5px;
     letter-spacing: 0.1em;
     color: var(--cobalt);
-  }
-
-  /* Pinned Running Footer */
-  .running-foot {
-    margin-top: 10px;
+}
+.view-classic .running-foot {
+  margin-top: 10px;
     padding-top: 8px;
     border-top: 1px solid var(--hairline);
     display: flex;
@@ -728,53 +1626,355 @@
     font-size: 9.5px;
     letter-spacing: 0.1em;
     color: var(--ink-3);
-  }
-
-  /* Responsive fallback only for narrow mobile screens (preserves A4 2-col inside ~796px side pane!) */
-  @media (max-width: 640px) {
-    .sheets { width: auto; margin: 12px; }
-    .sheet { width: auto; height: auto; padding: 24px 18px; overflow: visible; }
-    .thesis-band, .p1-grid, .twin-grid, .pilot-row, .wf-rail, .kpi-rail, .landed-row { grid-template-columns: 1fr; }
-    .thesis-bio { border-left: 0; padding-left: 0; }
-    .wf-step:not(:last-child)::after { display: none; }
-    .ghost-mark { display: none; }
-  }
-
-  /* Exact Zero-Margin A4 Print Export */
-  @page {
-    size: A4 portrait;
-    margin: 0;
-  }
-  @media print {
-    body { background: #fff; }
-    .toolbar { display: none; }
-    .sheets { width: 210mm; margin: 0; gap: 0; }
-    .sheet {
-      width: 210mm;
-      height: 297mm;
-      box-shadow: none;
-      page-break-after: always;
-      break-after: page;
-    }
-    .sheet:last-child {
-      page-break-after: auto;
-      break-after: auto;
-    }
-  }
+}
+@media (max-width: 640px) {
+.view-classic .sheets {
+  width: auto; margin: 12px;
+}
+.view-classic .sheet {
+  width: auto; height: auto; padding: 24px 18px; overflow: visible;
+}
+.view-classic .thesis-band, .view-classic .p1-grid, .view-classic .twin-grid, .view-classic .pilot-row, .view-classic .wf-rail, .view-classic .kpi-rail, .view-classic .landed-row {
+  grid-template-columns: 1fr;
+}
+.view-classic .thesis-bio {
+  border-left: 0; padding-left: 0;
+}
+.view-classic .wf-step:not(:last-child)::after {
+  display: none;
+}
+.view-classic .ghost-mark {
+  display: none;
+}
+}
 </style>
 </head>
-<body>
+<body data-tab="new">
 
-<div class="toolbar">
-  <div class="tb-group">
-    <span style="font-weight:700;font-size:13px;color:var(--ink);">文博文 · 个人简历</span>
-    <span class="tb-note">AI 产品体验设计师（A4 双页版）</span>
+<header class="top-bar">
+  <div class="tb-left"><div class="tb-brand">文博文<small>AI 产品体验设计师</small></div></div>
+  <div class="mode-tabs" role="tablist" aria-label="简历版本切换">
+    <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-tab="new">在线阅读版（新版）</button>
+    <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="classic">A4 双页版（旧版）</button>
   </div>
-  <div class="tb-group">
-    <button class="btn primary" onclick="window.print()">下载 / 打印 2 页 PDF</button>
+  <div class="tb-right">
+    <button type="button" class="tb-btn primary" id="printBtn" onclick="window.print()">打印 / 导出 PDF</button>
   </div>
+</header>
+
+<div class="tab-pane view-new active" id="paneNew" role="tabpanel">
+<main class="resume-shell">
+  <div class="resume-inner">
+
+    <!-- ==================== 01. HERO + METRICS ==================== -->
+    <section class="r-section">
+      <header class="hero-banner">
+        <div>
+          <div class="hb-name-row">
+            <h1>文博文</h1>
+            <span class="hb-en">AI-NATIVE EXPERIENCE · 2026</span>
+          </div>
+          <div class="hb-pills">
+            <span class="accent">AI 产品体验设计师</span>
+            <span>Agent UX</span>
+            <span>设计工程化</span>
+          </div>
+          <p class="hb-thesis">不只让 AI 画界面，而是把体验判断、设计规范与工程门禁编织进企业工作流，贯通复杂 B 端建模与一线代码仓落地。</p>
+        </div>
+
+        <div class="hb-meta">
+          <div class="hb-meta-row"><small>年龄经验</small><strong>27 岁 · 6+ 年</strong></div>
+          <div class="hb-meta-row"><small>现就职于</small><strong>OPPO · 高级交互</strong></div>
+          <div class="hb-meta-row"><small>联系电话</small><a href="tel:15243885800">152 4388 5800</a></div>
+          <div class="hb-meta-row"><small>电子邮箱</small><a href="mailto:1102576009@qq.com">1102576009@qq.com</a></div>
+        </div>
+      </header>
+
+      <div class="kpi-strip" aria-label="核心成果指标">
+        <div class="kpi-card">
+          <div class="kpi-num">8</div>
+          <div class="kpi-lbl">个部门试点</div>
+          <div class="kpi-sub">跨部门规模推广</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">30+</div>
+          <div class="kpi-lbl">业务战队支持</div>
+          <div class="kpi-sub">AI-Native 协同落地</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">3,000+</div>
+          <div class="kpi-lbl">AI 执行任务</div>
+          <div class="kpi-sub">200+ 完整需求拆解</div>
+        </div>
+        <div class="kpi-card hl">
+          <div class="kpi-num">72%</div>
+          <div class="kpi-lbl">首月平均提效</div>
+          <div class="kpi-bar" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. CORE CAPABILITIES & STACK ==================== -->
+    <section class="r-section">
+      <div class="sec-head">
+        <h2>核心能力与技术栈</h2>
+        <small>CAPABILITIES &amp; STACK</small>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-card">
+          <div class="cap-tag">01 · WORKFLOW &amp; AGENT</div>
+          <h3>AI 工作流与人机协同</h3>
+          <p>动态路由策略、UX / DeepDesign 专家追问、人工纠偏边界定义与团队上下文治理。</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-tag">02 · DESIGN ENGINEERING</div>
+          <h3>设计系统与工程交付</h3>
+          <p>UI Skill 0→1 构建、业务代码仓分级复用、规范冻结骨架及自动化布局验收门禁。</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-tag">03 · COMPLEX B2B UX</div>
+          <h3>复杂企业系统底盘</h3>
+          <p>多角色权限建模、一线门店跟岗调研、金融级监控诊断与高频业务链路降维重构。</p>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <span class="stack-label">常用工具与工程栈</span>
+        <span class="stack-pill">Figma</span>
+        <span class="stack-pill">MasterGo</span>
+        <span class="stack-pill">Codex</span>
+        <span class="stack-pill">Claude Code</span>
+        <span class="stack-pill">HTML / CSS / JS</span>
+        <span class="stack-pill">Agent / Skill</span>
+      </div>
+    </section>
+
+    <!-- ==================== 03. WORK EXPERIENCE ==================== -->
+    <section class="r-section">
+      <div class="sec-head">
+        <h2>工作经历</h2>
+        <small>EXPERIENCE · 2020 — PRESENT</small>
+      </div>
+
+      <div class="exp-spine">
+        <article class="job current">
+          <div class="job-head">
+            <h3>OPPO</h3>
+            <time>2025.08 – 至今</time>
+          </div>
+          <div class="job-role">高级交互设计师 · AI-Native 设计研发工作流 &amp; 全球零售平台</div>
+          <ul class="clean-bullets">
+            <li><strong>AI 设计能力 0→1 主导：</strong>独立搭建首版 UI Skill / UX Skill 与 DeepDesign 追问机制；在 3 个战队 10+ 真实需求中将方案讨论由 <span class="num-hi">~2h 缩至 &lt;30min</span>、沟通轮次由 <span class="num-hi">~40 轮降至 ~5 轮</span>，生成代码经研发审核合入。</li>
+            <li><strong>设计侧代码仓接入：</strong>主导设计部门 AI 赋能，推进设计 AI 工作流与公司 Agent 工作流融合，建立页面源码契约与自动化布局验收门禁，补齐常规工程测试无法拦截样式偏差的盲区。</li>
+            <li><strong>知识治理与团队赋能：</strong>重构组件分级复用与按需读库，单页生成周期由 <span class="num-hi">~20min 压至 10min</span>；带领 3 位同事分工维护业务知识库，开展内部 AI 培训并沉淀方法论（带动受训同事衍生用户调研 Skill）；协同助力首月覆盖 <span class="num-hi">8 个部门、平均提效 72%</span>。</li>
+            <li><strong>全球零售多角色体验：</strong>负责欧叶云全球零售协同平台（出单、库存、权限审批）；深入门店一线跟岗观察，团队累计走访 <span class="num-hi">20+ 家门店、覆盖 30+ 位一线用户</span>推动体验重构。</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>上海亿阁科技有限公司</h3>
+            <time>2022.04 – 2025.07</time>
+          </div>
+          <div class="job-role">用户体验设计师</div>
+          <ul class="clean-bullets">
+            <li><strong>ChatU 高校招生智能体（2024 · 0→1）：</strong>打造面向高校招生老师的轻量工作流与知识库搭建平台，支持自助配置 AI 招生机器人并接入官网、App 与小程序，进入院校试用并获<span class="num-hi">公司年度创新项目奖</span>。</li>
+            <li><strong>优代理 2.0 体验重构：</strong>梳理代理商、顾问与管理员三方业务对象关系与核心交互，高频核心任务操作路径从 <span class="num-hi">6 步压缩至 2 步</span>。</li>
+            <li><strong>高考服务 SaaS（0→1）：</strong>独立承担需求分析至研发验收全流程，构建模块化志愿填报体验，支撑全国 <span class="num-hi">30+ 省份</span>院校数据接入。</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>上海擎创信息技术有限公司</h3>
+            <time>2020.01 – 2022.04</time>
+          </div>
+          <div class="job-role">交互设计师</div>
+          <ul class="clean-bullets">
+            <li><strong>金融级智能运维与监控（AIOps）：</strong>服务银行等企业客户，参与全局状态面板、告警分级、状态追踪与异常根因诊断信息架构设计及多轮可用性测试。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 04. FLAGSHIP PRACTICE ==================== -->
+    <section class="r-section">
+      <div class="sec-head">
+        <h2>核心代表作 · OPPO 企业级 AI-Native 设计研发工作流</h2>
+        <small>FLAGSHIP PRACTICE</small>
+      </div>
+      <p class="flag-sub">将传统 13 环节串行流程重塑为 6 阶段协同链路，让设计从“中游被动画图”跃迁为体验边界定义与工程质量门禁锚点。</p>
+
+      <div class="wf-canvas" aria-label="AI-Native 设计研发协同链路">
+        <div class="wf-top">
+          <strong>设计侧嵌入公司 Agent 工作流的核心 5 节点</strong>
+          <div class="wf-legend">
+            <span><i style="background:var(--cobalt);"></i>设计主导枢纽</span>
+            <span><i style="background:var(--rule);"></i>上下游协同</span>
+          </div>
+        </div>
+        <div class="wf-nodes">
+          <div class="wf-node">
+            <div class="wf-ico-row">
+              <span class="wf-idx">01 · AI 路由</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12,3 20,7.5 12,12 4,7.5" fill="#CBD5E1" fill-opacity="0.7"/><polygon points="4,7.5 12,12 12,20.5 4,16" fill="#94A3B8" fill-opacity="0.45"/><polygon points="20,7.5 12,12 12,20.5 20,16" fill="#64748B" fill-opacity="0.35"/></svg>
+            </div>
+            <h4>意图与动态分流</h4>
+            <p>按复杂度自动分流，简单直通生成、复杂进入高阶设计</p>
+          </div>
+          <div class="wf-node hub">
+            <div class="wf-ico-row">
+              <span class="wf-idx">02 · 设计枢纽</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12,2.5 20.5,7.2 12,12 3.5,7.2" fill="#93C5FD"/><polygon points="3.5,7.2 12,12 12,21 3.5,16.2" fill="#3B82F6"/><polygon points="20.5,7.2 12,12 12,21 20.5,16.2" fill="#1B4DFF"/></svg>
+            </div>
+            <h4>UX / DeepDesign</h4>
+            <p>AI 专家追问 + 设计师人工纠偏，输出多方案可交互原型</p>
+          </div>
+          <div class="wf-node hub">
+            <div class="wf-ico-row">
+              <span class="wf-idx">03 · 设计枢纽</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12,3 20,7.5 12,12 4,7.5" fill="#60A5FA"/><polygon points="12,8.5 20,13 12,17.5 4,13" fill="#2563EB" fill-opacity="0.72"/><polygon points="12,14 20,18.5 12,23 4,18.5" fill="#1B4DFF" fill-opacity="0.45"/></svg>
+            </div>
+            <h4>UI Skill 规范</h4>
+            <p>仓内分级复用 / 冻结规范骨架，直接产出贴合代码仓源码</p>
+          </div>
+          <div class="wf-node hub">
+            <div class="wf-ico-row">
+              <span class="wf-idx">04 · 工程接入</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L20 6V12.5C20 17.2 16.5 20.6 12 22C7.5 20.6 4 17.2 4 12.5V6L12 2.5Z" fill="#DBEAFE" stroke="#1B4DFF" stroke-width="1.6"/><path d="M8.5 12.2L11 14.7L15.8 9.8" stroke="#1B4DFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>契约与布局门禁</h4>
+            <p>源码交接清单 + 机器布局门禁，自动拦截肉眼漏检偏差</p>
+          </div>
+          <div class="wf-node">
+            <div class="wf-ico-row">
+              <span class="wf-idx">05 · 共脑回流</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="6" r="2.8" fill="#0D7A6F" fill-opacity="0.75"/><circle cx="6.5" cy="16.5" r="2.6" fill="#3B82F6" fill-opacity="0.7"/><circle cx="17.5" cy="16.5" r="2.6" fill="#1B4DFF" fill-opacity="0.8"/><path d="M12 8.8L7.8 14.3M12 8.8L16.2 14.3M9.1 16.5H14.9" stroke="#94A3B8" stroke-width="1.3"/></svg>
+            </div>
+            <h4>合入与 CCA 沉淀</h4>
+            <p>代码经研发审核合入，会议决策四态归档反哺下轮需求</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-grid">
+        <div class="pr-card">
+          <div class="pr-top"><span class="pr-num">01 / 体验决策前移</span><span class="pr-metric">~2h → &lt;30m</span></div>
+          <h3>从“页面好看却评审否决”转向 UX 决策</h3>
+          <p>真实业务评审暴露 AI 高保真页存在风险优先级倒挂，随即推动构建 <strong>UX Skill 与 DeepDesign 追问</strong>：注入项目画像与保留约束，人机纠偏防细节跑偏，方案讨论由 <strong>~2h 缩至 &lt;30min</strong>、沟通由 <strong>~40 轮降至 ~5 轮</strong>。</p>
+        </div>
+
+        <div class="pr-card">
+          <div class="pr-top"><span class="pr-num">02 / 仓级复用提效</span><span class="pr-metric">~20m → 10m</span></div>
+          <h3>UI Skill 0→1 落地与按需读库重构</h3>
+          <p>打破“强套公共组件、全量查库慢”瓶颈，建立<strong>“仓内高阶 &gt; 业务 &gt; 公共”分级复用</strong>与精准命名按需读库；默认流程由 <strong>7 段缩至 4 段</strong>，平均单页周期由 <strong>~20min 压至 10min</strong>，产品内部评审合格率 <strong>80%+</strong>。</p>
+        </div>
+
+        <div class="pr-card">
+          <div class="pr-top"><span class="pr-num">03 / 工程化闭环</span><span class="pr-metric">74 项布局门禁</span></div>
+          <h3>设计侧代码仓接入与确定性布局门禁</h3>
+          <p>建立页面源码、交接清单与<strong>自动化布局门禁</strong>；在本地仿真故障注入压测中精准拦截常规测试漏过的间距塌陷；已在 3 个业务战队 10+ 真实需求中实现生成代码经研发审核合入。</p>
+        </div>
+
+        <div class="pr-card pilot">
+          <div class="pr-top">
+            <span class="pr-num">04 / 规模化前沿攻关</span>
+            <span class="pr-pill">试点优化中 · 93 条</span>
+          </div>
+          <h3>规范固化演进 &amp; CCA 团队共脑</h3>
+          <p>应对多部门扩张与散乱 AI 代码仓，推进<strong>“7–8 套模板 + 一次性冻结专属规范”</strong>；同步试点 <strong>CCA 团队共脑</strong>（四态治理 <strong>93 条</strong>编号决策）解决跨会失忆，带队维护知识库并培训赋能团队衍生新 Skill。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. OTHER SELECTED WORKS ==================== -->
+    <section class="r-section">
+      <div class="sec-head">
+        <h2>其他精选实战</h2>
+        <small>OTHER SELECTED WORKS</small>
+      </div>
+
+      <div class="other-grid">
+        <div class="oc-card">
+          <div class="oc-head">
+            <div>
+              <div class="oc-meta">2024 · 0→1 · 上海亿阁</div>
+              <h4>ChatU 高校招生智能体</h4>
+            </div>
+            <span class="oc-3d-slot"><img class="oc-3d" src="assets/icon-3d-chatu.png" alt="ChatU AI 机器人"></span>
+          </div>
+          <p>面向非技术高校老师的轻量工作流与知识库搭建平台，支持自主配置机器人并接入官网、App 与小程序，获年度创新项目奖。</p>
+        </div>
+
+        <div class="oc-card">
+          <div class="oc-head">
+            <div>
+              <div class="oc-meta">2025–2026 · OPPO 零售</div>
+              <h4>欧叶云 全球零售协同</h4>
+            </div>
+            <span class="oc-3d-slot"><img class="oc-3d wide" src="assets/icon-3d-ouyeyun.png" alt="欧叶云供应链协同流水线"></span>
+          </div>
+          <p>统一承接总部、代理商、销售与导购等 7 类角色出单与库存协同，团队深入 20+ 门店 / 30+ 一线用户跟岗反哺体验重构。</p>
+        </div>
+
+        <div class="oc-card">
+          <div class="oc-head">
+            <div>
+              <div class="oc-meta">2020–2025 · 复杂 B 端</div>
+              <h4>优代理 · 高考 · AIOps</h4>
+            </div>
+            <span class="oc-3d-slot"><img class="oc-3d" src="assets/icon-3d-b2b.png" alt="教育 SaaS 与复杂 B 端"></span>
+          </div>
+          <p>优代理 2.0 高频链路 <strong>6 步→2 步</strong>；独立 0→1 高考 SaaS 支撑全国 <strong>30+ 省份</strong>；参与银行级智能运维监控与告警诊断设计。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. AWARDS & EDUCATION ==================== -->
+    <section class="r-section">
+      <div class="bottom-grid">
+        <div class="info-panel">
+          <div class="panel-title">
+            <h3>绩效与荣誉</h3>
+            <small>AWARDS</small>
+          </div>
+          <div class="award-hero">
+            <strong>OPPO“闪光之星”</strong>
+            <span>AI 特战队优秀个人</span>
+          </div>
+          <div class="award-list">
+            <div class="award-row"><span>2026 半年度绩效</span><b>A</b></div>
+            <div class="award-row"><span>2025 年度绩效</span><b>B+</b></div>
+            <div class="award-row"><span>2024 年度创新项目奖</span><b>ChatU</b></div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="panel-title">
+            <h3>教育背景</h3>
+            <small>EDUCATION</small>
+          </div>
+          <div class="edu-box">
+            <strong>湖南工学院</strong><br>
+            信息与计算科学 · 本科
+            <small>2016.09 – 2020.06</small>
+          </div>
+          <div class="portfolio-note-inline">完整推演故事、交互原型与工程门禁演示可在面试现场演示</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="resume-foot">
+      <span>WEN BOWEN · AI-NATIVE EXPERIENCE DESIGN</span>
+      <span>RESUME · 2026</span>
+    </footer>
+
+  </div>
+</main>
 </div>
 
+<div class="tab-pane view-classic" id="paneClassic" role="tabpanel">
 <div class="sheets">
 
   <!-- ==================== A4 PAGE 1 ==================== -->
@@ -795,7 +1995,7 @@
         </div>
         <p class="id-sub" id="roleSub">AI 产品体验 · 企业级 UX/UI Skill · 设计系统与工程化交付</p>
         <div class="contact-strip">
-          <span class="contact-item"><i class="v-tick"></i>北上广深 / 杭州</span>
+          <span class="contact-item"><i class="v-tick"></i>27 岁 · 6+ 年经验</span>
           <span class="contact-item"><i class="v-tick"></i>152 4388 5800</span>
           <span class="contact-item"><i class="v-tick"></i>1102576009@qq.com</span>
         </div>
@@ -838,7 +2038,7 @@
             <div class="job-role">高级交互设计师 · AI-Native 设计工作流 &amp; 全球零售协同平台</div>
             <ul class="ed-list">
               <li><strong>AI 设计能力 0→1 主导：</strong>独立搭建首版 UI Skill，并主导升级 UX 体验决策与 AI 专家追问能力；在 3 战队 10+ 真实需求中将方案讨论由<strong> ~2h 缩至 30min 内</strong>、沟通由<strong> ~40 轮降至 ~5 轮</strong>，生成代码经研发审核合入。</li>
-              <li><strong>设计到代码工程交付：</strong>负责设计能力接入研发单仓工作流，建立页面源码、交接清单与自动化布局验收门禁，补齐常规工程测试无法拦截样式偏差的盲区。</li>
+              <li><strong>设计到代码工程交付：</strong>负责设计能力接入研发代码仓工作流，建立页面源码、交接清单与自动化布局验收门禁，补齐常规工程测试无法拦截样式偏差的盲区。</li>
               <li><strong>知识治理与规模推广：</strong>建立“项目仓优先、按需读取”机制，使平均任务周期由<strong> ~20min 降至 10min</strong>；带 3 位同事维护知识库，负责内部培训（带动同事衍生用户调研 Skill）；协同推进体系首月覆盖 <strong>8 部门、30+ 战队、平均提效 72%</strong>。</li>
               <li><strong>全球零售核心业务：</strong>负责欧叶云等全球零售多角色协同平台（出单、库存、权限与审批）；深入一线跟岗访谈，团队累计走访<strong> 20+ 家门店、覆盖 30+ 位一线用户</strong>。</li>
             </ul>
@@ -945,7 +2145,7 @@
       <!-- Architectural 5-Step Agent/Skill Rail -->
       <section class="wf-panel">
         <div class="wf-head">
-          <strong>多设计 Skill 与研发单仓的 Agent 协同工作流</strong>
+          <strong>多设计 Skill 与研发代码仓的 Agent 协同工作流</strong>
           <span>统一入口按完整度与复杂度自动调度 Skill，上下游共享上下文</span>
         </div>
         <div class="wf-rail">
@@ -1023,7 +2223,7 @@
           </div>
           <div class="landed-right">
             <h4>补齐“画得完整但体验错位”与“生成稿难进研发仓”两道断层</h4>
-            <p>由真实评审暴露的优先级错位推动重心从 UI 拓展至 UX Skill 决策，使试点典型方案讨论由 <strong>~2 小时缩至 30 分钟内</strong>、需求沟通由 <strong>~40 轮降至 ~5 轮</strong>；同步负责设计侧接入研发单仓，建立源码版本交接契约与<strong>自动化布局验收门禁</strong>，补齐常规工程测试无法拦截样式偏差的盲区，已有真实业务生成代码经研发审核合入。</p>
+            <p>由真实评审暴露的优先级错位推动重心从 UI 拓展至 UX Skill 决策，使试点典型方案讨论由 <strong>~2 小时缩至 30 分钟内</strong>、需求沟通由 <strong>~40 轮降至 ~5 轮</strong>；同步负责设计侧接入研发代码仓，建立源码版本交接契约与<strong>自动化布局验收门禁</strong>，补齐常规工程测试无法拦截样式偏差的盲区，已有真实业务生成代码经研发审核合入。</p>
           </div>
         </div>
 
@@ -1074,5 +2274,45 @@
   </article>
 
 </div>
+</div>
+
+
+<script>
+  const tabs = document.querySelectorAll('.mode-tab');
+  const panes = {
+    new: document.getElementById('paneNew'),
+    classic: document.getElementById('paneClassic')
+  };
+  const printBtn = document.getElementById('printBtn');
+
+  function activateTab(key) {
+    if (!panes[key]) key = 'new';
+    document.body.dataset.tab = key;
+    tabs.forEach(t => {
+      const active = t.dataset.tab === key;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    Object.entries(panes).forEach(([k, el]) => {
+      el.classList.toggle('active', k === key);
+    });
+    if (printBtn) {
+      printBtn.textContent = key === 'classic' ? '导出 2 页 A4 PDF' : '打印 / 导出 PDF';
+    }
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => {
+    activateTab(t.dataset.tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'a4' || window.location.hash === '#a4') {
+    activateTab('classic');
+  } else {
+    activateTab('new');
+  }
+</script>
+
 </body>
 </html>
